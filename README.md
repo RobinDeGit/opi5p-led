@@ -1,4 +1,4 @@
-# Lesson 16 extension: Orange Pi 5 Plus blue LED via ioctl
+#Orange Pi 5 Plus blue LED via ioctl
 
 Target: Orange Pi 5 Plus, Orange Pi Jammy, vendor 6.1.99-rockchip-rk3588.
 Run commands on the board from this directory. This is a standalone exercise;
