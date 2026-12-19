@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "rockchip,rk3588-orangepi-5-plus";
+
+	/* Leave the parent and its shared pinctrl group for the green LED. */
+	fragment@0 {
+		target-path = "/gpio-leds/blue_led@1";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+		__overlay__ {
+			opi5p-led-ioctl {
+				compatible = "tutorial,opi5p-blue-led";
+				/* GPIO bank 3, RK_PA6 = 6, GPIO_ACTIVE_HIGH = 0 */
+				led-gpios = <&gpio3 6 0>;
+				status = "okay";
+			};
+		};
+	};
+};
