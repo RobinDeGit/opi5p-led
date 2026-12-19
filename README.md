@@ -1,4 +1,4 @@
-#Orange Pi 5 Plus blue LED via ioctl
+## Orange Pi 5 Plus blue LED via ioctl
 
 Target: Orange Pi 5 Plus, Orange Pi Jammy, vendor 6.1.99-rockchip-rk3588.
 Run commands on the board from this directory. This is a standalone exercise;
@@ -13,19 +13,6 @@ Source only; not compiled or run on the board by the author of this exercise.
     ls -l /lib/modules/$(uname -r)/build/Makefile
     make
     make preflight
-
-If the Makefile is missing, install the matching Orange Pi arm64 kernel headers
-for the running kernel first. Look for a matching package with:
-    
-    ls /opt/linux-headers*deb
-
-Use sudo apt install /opt/EXACT_FILENAME.deb with the actual matching file.
-Do not use headers from an x86 PC. This driver uses the Linux 6.1 int remove callback.
-
-Stop if preflight fails. It checks the base DTB and temporarily merges the overlay
-without writing to /boot. Check any other enabled overlays for conflicts with the
-blue LED or GPIO3_A6. The vendor source used for the wiring is:
-https://github.com/orangepi-xunlong/linux-orangepi/blob/orange-pi-6.1-rk35xx/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
 
 ## Enable the overlay
 
